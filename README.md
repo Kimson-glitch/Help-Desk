@@ -1,57 +1,66 @@
 # Help Desk AL Extension
-
-A Business Central AL extension that provides a basic support desk system with ticket management, ticket cues, and setup configuration.
+A modern Help Desk Ticketing System built as a Microsoft Dynamics 365 Business Central AL extension. The solution enables organizations to create, manage, prioritize, and monitor support tickets within Business Central through an intuitive interface and dashboard-driven insights.
 
 ## Project overview
+This extension provides a centralized help desk solution for managing customer support requests. Support agents can create and assign tickets, track their progress, prioritize issues, and monitor ticket statistics through a dedicated Role Center and cue-based dashboard.
 
-- Extension name: `ALProject3`
-- Publisher: `Default Publisher`
-- Version: `1.0.0.0`
-- Platform: `23.0.0.0`
-- Runtime: `12.0`
-- ID range: `50150` to `50199`
-- Main source folder: `.vscode/src`
+The project demonstrates the use of core AL development concepts, including custom tables, pages, codeunits, enums, Role Centers, and Business Central extension architecture.
 
 ## Key features
+1. Create and manage support tickets
+2. Assign tickets to support agents
+3. Track ticket status throughout its lifecycle
+4. Set ticket priorities
+5. Categorize tickets by department
+6. Dashboard cues showing ticket counts by status
+7. Configurable Help Desk setup
+8. Dedicated Help Desk Role Center
 
-- Support ticket list and card pages
-- Support desk setup list page
-- Ticket cue table and cue management codeunit for ticket status counts
-- Support ticket table with status, priority, assignment, and customer relation
-- Enumerations for ticket status, priority, department, and role
+## Technologies
+1.Microsoft Dynamics 365 Business Central
+2.AL Language
+3.Visual Studio Code
+4.Business Central Extension Model
 
-## Important source files
-
-- `app.json` - extension manifest, IDs, platform/runtime, and resource exposure policy
-- `.vscode/src/Tables/Tab50103.SupportTicket.al` - Support Ticket table definition
-- `.vscode/src/Tables/Tab50104.TicketCue.al` - Ticket Cue table definition
-- `.vscode/src/Codeunits/Cod50100.TicketCueManagement.al` - codeunit that updates ticket cue counts
-- `.vscode/src/Pages/Pag50101.SupportTicketList.al` - support ticket list page
-- `.vscode/src/Pages/Pag50102.SupportTicketCard.al` - support ticket card page
-- `.vscode/src/Pages/Pag50120.SupportDeskSetup.al` - support desk setup page
+## Main Objects
+1.Support Ticket - Stores support ticket information
+2.Ticket Cue - Stores dashboard statistics
+3.Ticket Cue Management - Calculates ticket totals and updates dashboard cues
+4.Support Ticket List	- Displays all support tickets
+5.Support Ticket Card	- View and edit ticket details
+6.Support Desk Setup	- Stores system configuration
+7.Help Desk Role Center - Main dashboard for support users
 
 ## Build instructions
-
 1. Open the project in Visual Studio Code.
 2. Ensure the AL Language extension is installed.
 3. Download symbols for your target Business Central environment if needed.
 4. Build the project using `Ctrl+Shift+B` or the AL build command.
 
-## Publish instructions
+## Dashboard
+The Help Desk Role Center provides quick access to:
+1.Open Tickets
+2.In Progress Tickets
+3.Resolved Tickets
+4.Closed Tickets
+5.Ticket navigation
+6.Support management pages
 
-1. Use the VS Code command palette and run `AL: Publish`.
-2. Configure your workspace settings for the correct Business Central server.
-3. Choose the right environment or sandbox for deployment.
+##  Future Enhancements
+Planned improvements include:
+1.Email notifications
+2.SLA management
+3.Ticket comments
+4.File attachments
+5.Escalation workflow
+6.Ticket history and audit trail
+7.Knowledge base integration
+8.Power BI reporting
+9.Automatic ticket numbering
+10.Role-based security enhancements
 
-## Behavior summary
+## Contributing
+Contributions, suggestions, and improvements are welcome. Feel free to fork the repository, create a feature branch and submit a pull request.
 
-- `Support Ticket List` displays all support tickets and their current state.
-- `Support Ticket Card` shows detailed ticket fields including customer, subject, status, priority, and assigned user.
-- `Support Desk Setup` page stores desk configuration values and defaults.
-- `Ticket Cue Management` counts tickets by status and priority to populate the `Ticket Cue` table.
 
-## Notes
 
-- If you add new objects, keep IDs unique and adjust `app.json` if new ranges are required.
-- Remove or replace the placeholder `HelloWorld.al` if it is not part of your final solution.
-- The packaged app file `Default Publisher_ALProject3_1.0.0.0.app` is included in the root but can be regenerated from the source.
